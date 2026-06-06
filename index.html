@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaun Tamale — Web Developer & Interface Designer</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Shaun Tamale is a freelance web developer and interface designer building fast, accessible, and beautiful sites for clients in the US, UK, and Canada." />
+  <meta name="author" content="Shaun Tamale" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shaun Tamale — Web Developer & Interface Designer" />
+  <meta property="og:description" content="Freelance web developer and interface designer. Fast, accessible, beautiful — and available now." />
+  <meta property="og:type" content="website" />
+  <!-- UPDATE: Replace with your actual deployed URL -->
+  <meta property="og:url" content="https://shauntamale.com" />
+  <!-- UPDATE: Add a 1200×630 OG image at this path -->
+  <meta property="og:image" content="/og-image.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shaun Tamale — Web Developer & Interface Designer" />
+  <meta name="twitter:description" content="Freelance web developer and interface designer. Available now." />
+
+  <!-- Fonts: Clash Display (display) + Plus Jakarta Sans (body) + JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Clash Display (display face) via cdnfonts -->
+  <link href="https://fonts.cdnfonts.com/css/clash-display" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Skip to content (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Film grain overlay — pure CSS texture, no image file needed -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" role="banner">
+    <a href="#hero" class="nav-logo" aria-label="Shaun Tamale — home">ST</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact" class="nav-cta">Hire me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero" aria-label="Introduction — Shaun Tamale">
+
+      <div class="hero-top-meta" aria-hidden="true">
+        <span class="label">Freelance · Available now</span>
+        <span class="label hero-location">US · UK · CA</span>
+      </div>
+
+      <!-- The name is the hero. Each word is split into chars by JS for the load animation. -->
+      <div class="hero-name" aria-label="Shaun Tamale — web developer and interface designer">
+        <!-- data-split triggers JS character splitting for the staggered rise animation -->
+        <div class="hero-name-row hero-row-top" data-split>SHAUN</div>
+        <div class="hero-name-row hero-row-bottom" data-split>TAMALE</div>
+      </div>
+
+      <!--
+        ============================================================
+        PHOTO — DROP YOUR CUTOUT PNG HERE
+        Replace "me.png" with your actual file path.
+        Your image should be a PNG with transparent background —
+        sticker/cutout style, head + upper torso.
+        Ideal size: 700–900px wide, transparent background.
+        The design positions this between/over the name lines so
+        it reads as part of the typography, not a boxed headshot.
+        ============================================================
+      -->
+      <div class="hero-photo" aria-hidden="true">
+        <img
+          src="me.png"
+          alt=""
+          class="hero-photo-img"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- Tagline and CTA — visible below the name block -->
+      <div class="hero-descriptor">
+        <p class="hero-tagline">
+          Web developer &amp; interface designer.<br />
+          Building things that feel as good as they look.
+        </p>
+        <a href="#work" class="hero-scroll-cue" aria-label="Scroll to work">
+          <span>Scroll</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Running ticker — infinite loop, no JS needed -->
+      <div class="ticker-wrap" aria-hidden="true">
+        <div class="ticker-track">
+          <!-- Content is doubled in HTML so the CSS loop is seamless -->
+          <span class="ticker-item">FRONT-END DEVELOPMENT</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">INTERFACE DESIGN</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">ACCESSIBLE BUILDS</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">PERFORMANCE-FIRST</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">HAND-WRITTEN CODE</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">FRONT-END DEVELOPMENT</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">INTERFACE DESIGN</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">ACCESSIBLE BUILDS</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">PERFORMANCE-FIRST</span>
+          <span class="ticker-dot">✦</span>
+          <span class="ticker-item">HAND-WRITTEN CODE</span>
+          <span class="ticker-dot">✦</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-label="About Shaun Tamale">
+
+      <div class="section-header">
+        <span class="label section-num">01</span>
+        <div class="section-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-left">
+          <!-- Each line animates from a different direction -->
+          <h2 class="about-heading">
+            <span class="about-line" data-from="left">I build</span>
+            <span class="about-line about-line-accent" data-from="right">interfaces</span>
+            <span class="about-line" data-from="left">that hold up.</span>
+          </h2>
+        </div>
+
+        <div class="about-right">
+          <div class="about-body-wrap">
+            <p class="about-body">
+              I'm a freelance web developer and interface designer.
+              I write my HTML, CSS, and JavaScript by hand — no drag-and-drop,
+              no bloated frameworks — which means the sites I build are fast,
+              clean, and actually maintainable.
+            </p>
+            <p class="about-body">
+              I'm early in my career, which means I'm hungry, focused, and not
+              coasting on reputation. Every project gets my full attention
+              and a lot of obsessive detail work.
+            </p>
+            <p class="about-body">
+              Currently taking on projects from clients in the
+              <strong>US, UK, and Canada.</strong>
+            </p>
+          </div>
+
+          <div class="about-facts" aria-label="Quick facts">
+            <div class="about-fact">
+              <span class="fact-num" aria-hidden="true">2</span>
+              <span class="fact-label">Live projects<br />in production</span>
+            </div>
+            <div class="about-fact">
+              <span class="fact-num" aria-hidden="true">∞</span>
+              <span class="fact-label">Revisions until<br />it's right</span>
+            </div>
+            <div class="about-fact">
+              <span class="fact-num" aria-hidden="true">01</span>
+              <span class="fact-label">Open slot<br />available now</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <!--
+      This section gets PINNED by GSAP ScrollTrigger.
+      The section itself becomes sticky while .skills-stage animates
+      through 5 skill words in sequence. Total scroll through = ~500vh.
+    -->
+    <section class="skills" id="skills" aria-label="Skills and craft">
+
+      <!-- Accessible text list (visually hidden, used by screen readers) -->
+      <div class="visually-hidden">
+        <h2>Skills</h2>
+        <ul>
+          <li>HTML and CSS — hand-written, semantic markup and precision styling</li>
+          <li>JavaScript — vanilla, DOM, fetch, modules</li>
+          <li>Interface design and art direction</li>
+          <li>Accessibility — WCAG AA baseline, keyboard navigation, semantic roles</li>
+          <li>Performance — Core Web Vitals, zero-bloat builds</li>
+        </ul>
+      </div>
+
+      <!-- The animated stage (aria-hidden because accessible content is above) -->
+      <div class="skills-stage" aria-hidden="true">
+
+        <div class="skills-label-top label">02 — CRAFT</div>
+
+        <!-- Skill words: all start hidden, GSAP cycles through them -->
+        <div class="skill-word" data-skill="0">
+          <div class="skill-word-inner">HTML<br/><span class="skill-slash">&#47;</span> CSS</div>
+        </div>
+        <div class="skill-word" data-skill="1">
+          <div class="skill-word-inner">JAVA<br/>SCRIPT</div>
+        </div>
+        <div class="skill-word" data-skill="2">
+          <div class="skill-word-inner">INTER<br/>FACE</div>
+        </div>
+        <div class="skill-word" data-skill="3">
+          <div class="skill-word-inner">ACCESS<br/>IBILITY</div>
+        </div>
+        <div class="skill-word" data-skill="4">
+          <div class="skill-word-inner">PERFOR<br/>MANCE</div>
+        </div>
+
+        <!-- Descriptor line that appears below each word -->
+        <div class="skill-descriptors">
+          <p class="skill-desc" data-desc="0">Hand-written, semantic markup and precision CSS. No shortcut generators, no div soup.</p>
+          <p class="skill-desc" data-desc="1">Vanilla JS for real — DOM, fetch, events, modules. Framework where warranted, hand-code where not.</p>
+          <p class="skill-desc" data-desc="2">Visual direction, layout systems, type hierarchy. The part that makes people screenshot your site.</p>
+          <p class="skill-desc" data-desc="3">WCAG AA as a baseline, not a checkbox. Keyboard nav, focus states, semantic roles, real testing.</p>
+          <p class="skill-desc" data-desc="4">Core Web Vitals, lazy loading, zero-bloat builds. Sites that score as well as they look.</p>
+        </div>
+
+        <!-- Skill counter: 01 / 05 etc -->
+        <div class="skill-counter">
+          <span class="skill-counter-current label">01</span>
+          <span class="label">&nbsp;/&nbsp;05</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="work" id="work" aria-label="Selected work">
+
+      <div class="section-header">
+        <span class="label section-num">03</span>
+        <div class="section-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="work-intro">
+        <h2 class="work-heading">
+          Things<br /><em>I've built</em>
+        </h2>
+      </div>
+
+      <!-- Project 1: Aura Store -->
+      <article class="project" aria-label="Aura Store — e-commerce project">
+        <div class="project-inner">
+
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="label">E-Commerce</span>
+              <span class="label">2024</span>
+            </div>
+            <h3 class="project-name">Aura<br />Store</h3>
+            <p class="project-desc">
+              Dark, moody e-commerce concept. Dynamic product cards, URL-driven
+              detail pages, WhatsApp checkout integration. Built to feel like
+              luxury streetwear — not a generic shop template.
+            </p>
+            <ul class="project-tags" aria-label="Technologies used">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">WhatsApp API</li>
+            </ul>
+            <a href="https://kwizerra.github.io/aura-store/index.html" class="project-link" target="_blank" rel="noopener noreferrer"
+               aria-label="View Aura Store (opens in new tab)">
+              View project →
+            </a>
+          </div>
+
+          <div class="project-visual">
+            <!--
+              ============================================================
+              SCREENSHOT PLACEHOLDER — Aura Store
+              When ready, replace the .project-mock div with:
+              <img src="aura-store.png" alt="Aura Store screenshot showing dark e-commerce layout"
+                   class="project-img" loading="lazy" />
+              Recommended: 1200×800px or 3:2 ratio.
+              ============================================================
+            -->
+            <div class="project-mock project-mock-aura" aria-hidden="true">
+              <div class="mock-header">
+                <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+                <span class="mock-url label">kwizerra.github.io/aura-store</span>
+              </div>
+              <div class="mock-body has-shot">
+                <img class="mock-shot" src="aura-store.jpg"
+                     alt="Aura Store homepage — dark streetwear e-commerce hero"
+                     loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Project 2: Culturez -->
+      <article class="project project-reverse" aria-label="Culturez — vintage wear editorial site">
+        <div class="project-inner">
+
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="label">Editorial · E-Commerce</span>
+              <span class="label">2024 · Live client</span>
+            </div>
+            <h3 class="project-name">Culturez</h3>
+            <p class="project-desc">
+              Warm editorial site for a Kampala-based unisex vintage reseller.
+              Built, deployed, and now serving a paying client. Balances editorial
+              warmth with a clean, shoppable layout.
+            </p>
+            <ul class="project-tags" aria-label="Technologies used">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag tag-live">Live client ✓</li>
+            </ul>
+            <a href="https://dressedbyculturez.com/index.html" class="project-link" target="_blank" rel="noopener noreferrer"
+               aria-label="View Culturez (opens in new tab)">
+              View project →
+            </a>
+          </div>
+
+          <div class="project-visual">
+            <!--
+              ============================================================
+              SCREENSHOT PLACEHOLDER — Culturez
+              When ready, replace the .project-mock div with:
+              <img src="culturez.png" alt="Culturez screenshot showing warm editorial layout"
+                   class="project-img" loading="lazy" />
+              ============================================================
+            -->
+            <div class="project-mock project-mock-culturez" aria-hidden="true">
+              <div class="mock-header mock-header-warm">
+                <div class="mock-dot warm"></div><div class="mock-dot warm"></div><div class="mock-dot warm"></div>
+                <span class="mock-url label">dressedbyculturez.com</span>
+              </div>
+              <div class="mock-body mock-body-warm has-shot">
+                <img class="mock-shot" src="culturez.jpg"
+                     alt="Culturez homepage — warm editorial vintage-wear hero"
+                     loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Available slot -->
+      <div class="project-slot" aria-label="Open project slot — available for new work">
+        <div class="slot-content">
+          <span class="slot-tag label">OPEN SLOT</span>
+          <h3 class="slot-heading">Your project,<br /><em>next.</em></h3>
+          <p class="slot-desc">
+            One available slot for a focused engagement.
+            Let's build something worth showing off.
+          </p>
+          <a href="#contact" class="slot-cta">Start a conversation →</a>
+        </div>
+        <div class="slot-watermark" aria-hidden="true">NEXT</div>
+      </div>
+
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-label="Contact and hire">
+
+      <div class="contact-inner">
+
+        <div class="contact-label label">04 — LET'S GO</div>
+
+        <h2 class="contact-heading">
+          <span class="contact-line cl-top" data-from="left">Got a project?</span>
+          <span class="contact-line cl-bottom" data-from="right">Let's build it.</span>
+        </h2>
+
+        <div class="contact-actions">
+          <!--
+            ============================================================
+            FIVERR URL — Replace the href with your actual Fiverr profile
+            Example: href="https://www.fiverr.com/yourusername"
+            ============================================================
+          -->
+          <a
+            href="https://www.fiverr.com/shaun_tamale"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hire Shaun Tamale on Fiverr (opens in new tab)"
+          >
+            Hire me on Fiverr
+          </a>
+
+          <!--
+            ============================================================
+            EMAIL — Replace with your actual email address
+            ============================================================
+          -->
+          <a
+            href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com"
+            class="btn btn-secondary"
+            aria-label="Email Shaun Tamale"
+          >
+            Or email me directly
+          </a>
+        </div>
+
+        <p class="contact-note">
+          Available to clients in <strong>US · UK · Canada.</strong>
+          Response within 24 hours.
+        </p>
+
+      </div>
+
+      <footer class="site-footer" aria-label="Site footer">
+        <span class="label">© 2026 Shaun Tamale</span>
+        <span class="label footer-craft">Built by hand. No shortcuts.</span>
+      </footer>
+
+    </section>
+
+  </main><!-- /#main-content -->
+
+  <!-- Lenis smooth scroll (Studio Freight) -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- GSAP core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

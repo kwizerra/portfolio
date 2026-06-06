@@ -1,0 +1,1222 @@
+/* =====================================================
+   SHAUN TAMALE PORTFOLIO — style.css
+   Design direction: Kinetic Editorial / Swiss-Brutalist
+   Dark base, warm cream type, one searing orange accent.
+   Clash Display for display, Plus Jakarta Sans for body.
+   ===================================================== */
+
+/* ---- 1. DESIGN TOKENS ---- */
+:root {
+  --bg:       #070707;
+  --cream:    #EFEAD9;
+  --orange:   #F2541B;
+  --dim:      #161616;
+  --muted:    #666666;
+  --border:   #2A2A2A;
+
+  --font-display: 'Clash Display', sans-serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Fluid gutter: 24px → 60px */
+  --gutter: clamp(1.5rem, 4vw, 3.75rem);
+
+  /* Max content width */
+  --max-w: 1440px;
+
+  /* Transition defaults */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+}
+
+/* ---- 2. RESET ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll — disable native */
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Lenis requires overflow on html/body to be auto */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--cream);
+}
+
+em {
+  font-style: italic;
+}
+
+/* ---- 3. ACCESSIBILITY ---- */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--orange);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  z-index: 10000;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Focus styles — visible and styled */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---- 4. UTILITY CLASSES ---- */
+.label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.5rem, 0.85vw, 0.65rem);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.3em 0.7em;
+  border-radius: 2px;
+}
+
+.tag-live {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ---- 5. NOISE OVERLAY ---- */
+/* SVG feTurbulence noise tile, fixed over page for film-grain texture */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.038;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ---- 6. NAVIGATION ---- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--gutter);
+  /* Frosted glass on dark */
+  background: rgba(7, 7, 7, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.nav.scrolled {
+  border-bottom-color: var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  transition: color var(--dur) var(--ease);
+}
+.nav-logo:hover { color: var(--orange); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
+.nav-links a:hover { color: var(--cream); }
+
+.nav-cta {
+  color: var(--orange) !important;
+  border: 1px solid var(--orange);
+  padding: 0.5em 1.2em;
+  border-radius: 2px;
+  transition: background 0.25s, color 0.25s !important;
+}
+.nav-cta:hover {
+  background: var(--orange);
+  color: var(--bg) !important;
+}
+
+/* ---- 7. HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 0;
+  overflow: hidden;
+}
+
+.hero-top-meta {
+  position: absolute;
+  top: calc(80px + 1.5rem);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+  opacity: 0; /* JS animates in */
+}
+
+.hero-name {
+  position: relative;
+  z-index: 2;
+  padding-top: 15vh;
+  user-select: none;
+}
+
+.hero-name-row {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  /* Fluid: 60px → 180px, fills viewport width */
+  font-size: clamp(3.75rem, 13.5vw, 13rem);
+  line-height: 0.875;
+  color: var(--cream);
+  letter-spacing: -0.025em;
+  overflow: hidden;
+}
+
+/* Stagger: top row left-aligned, bottom row right */
+.hero-row-top {
+  padding-left: var(--gutter);
+  text-align: left;
+  position: relative;
+  z-index: 5; /* sits above the photo */
+}
+
+.hero-row-bottom {
+  padding-right: var(--gutter);
+  text-align: right;
+  position: relative;
+  z-index: 1; /* sits below the photo — sticker-in-type effect */
+}
+
+/* char-mask: clips the rising character animation */
+.char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---- HERO PHOTO ---- */
+.hero-photo {
+  position: absolute;
+  /* Right side, overlapping the name — sized as a co-star to the name type */
+  right: clamp(2rem, 7vw, 7rem);
+  bottom: 2.5rem; /* feet sit on the ticker bar (ticker height is 2.5rem) */
+  width: clamp(320px, 48vw, 680px);
+  height: 78vh; /* fixed height so the cropped figure fills the frame */
+  z-index: 3;
+  opacity: 0; /* JS animates in */
+  transform-origin: bottom center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Anchor the figure to the bottom so the empty top of the PNG is cropped away */
+  object-position: bottom center;
+  /* Drop shadow to lift the cutout off the dark bg */
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6));
+}
+
+/* ---- HERO DESCRIPTOR ---- */
+.hero-descriptor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 3rem var(--gutter) 5rem;
+  position: relative;
+  z-index: 5;
+  opacity: 0; /* JS animates in */
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.hero-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
+.hero-scroll-cue:hover { color: var(--cream); }
+
+.scroll-arrow {
+  display: block;
+  font-size: 1rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ---- HERO TICKER ---- */
+.ticker-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  z-index: 10;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 1.5rem;
+  /* width = 200% so the -50% animation is seamless */
+  animation: ticker-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+}
+
+.ticker-dot {
+  color: var(--muted);
+  font-size: 0.4rem;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---- 8. SECTION SHARED ---- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 var(--gutter);
+  margin-bottom: 5rem;
+}
+
+.section-num {
+  flex-shrink: 0;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left;
+  transform: scaleX(0); /* GSAP animates to scaleX(1) */
+}
+
+/* ---- 9. ABOUT ---- */
+.about {
+  padding: clamp(6rem, 12vw, 10rem) 0;
+  position: relative;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  padding: 0 var(--gutter);
+  align-items: start;
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+.about-line {
+  display: block;
+  overflow: hidden;
+}
+
+.about-line span {
+  display: block;
+  transform: translateX(-80px);
+  opacity: 0;
+}
+
+.about-line-accent {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.about-body {
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  max-width: 50ch;
+}
+
+.about-body strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.about-facts {
+  display: flex;
+  gap: 2px;
+  margin-top: 3.5rem;
+}
+
+.about-fact {
+  flex: 1;
+  border: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--dur) var(--ease);
+}
+.about-fact:hover { border-color: var(--orange); }
+
+.fact-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: var(--orange);
+  letter-spacing: -0.03em;
+}
+
+.fact-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---- 10. SKILLS (pinned section) ---- */
+.skills {
+  /* Height matters — GSAP uses this as the baseline for the pin calculation */
+  min-height: 100vh;
+  position: relative;
+}
+
+.skills-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.skills-label-top {
+  position: absolute;
+  top: clamp(5rem, 8vh, 7rem);
+  left: var(--gutter);
+  z-index: 10;
+}
+
+/* All skill words layered on top of each other, all start hidden */
+.skill-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.skill-word-inner {
+  font-family: var(--font-display);
+  font-weight: 800;
+  /* Large enough to feel immersive, small enough to fit */
+  font-size: clamp(4.5rem, 13vw, 13rem);
+  line-height: 0.85;
+  text-align: center;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+/* Alternate color for odd skills */
+.skill-word[data-skill="1"] .skill-word-inner,
+.skill-word[data-skill="3"] .skill-word-inner {
+  color: var(--orange);
+}
+
+.skill-slash {
+  font-weight: 300;
+  color: var(--muted);
+  font-size: 0.7em;
+}
+
+/* Descriptor — appears below each word */
+.skill-descriptors {
+  position: absolute;
+  bottom: clamp(4rem, 8vh, 6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(60ch, 90%);
+  text-align: center;
+  z-index: 10;
+}
+
+.skill-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  color: var(--muted);
+  line-height: 1.7;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Skill counter */
+.skill-counter {
+  position: absolute;
+  bottom: clamp(4rem, 8vh, 6rem);
+  right: var(--gutter);
+  z-index: 10;
+}
+
+.skill-counter-current {
+  color: var(--orange);
+  font-size: 0.8rem;
+}
+
+/* ---- 11. WORK ---- */
+.work {
+  padding: clamp(6rem, 12vw, 10rem) 0;
+}
+
+.work-intro {
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.work-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 8rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+.work-heading em {
+  color: var(--orange);
+  font-style: italic;
+}
+
+/* ---- PROJECT CARDS ---- */
+.project {
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.project-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.project-reverse .project-inner {
+  grid-template-columns: 1.2fr 1fr;
+}
+.project-reverse .project-info {
+  order: 2;
+}
+.project-reverse .project-visual {
+  order: 1;
+}
+
+.project-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 5.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.project-desc {
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  border-bottom: 1px solid var(--orange);
+  padding-bottom: 0.2em;
+  transition: gap var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.project-link:hover { gap: 0.9rem; }
+
+/* ---- PROJECT MOCK (screenshot placeholder) ---- */
+.project-visual {
+  overflow: hidden;
+  border-radius: 4px;
+  position: relative;
+  /* The internal image parallaxes slightly on scroll */
+  will-change: transform;
+}
+
+.project-mock {
+  aspect-ratio: 16/10;
+  background: var(--dim);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-img {
+  width: 100%;
+  /* Taller than container so it can parallax vertically */
+  height: 115%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.mock-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: #111;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.mock-header-warm {
+  background: #1a1208;
+  border-bottom-color: #3a2a1a;
+}
+
+.mock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.mock-dot.warm { background: #8B6914; }
+
+.mock-url {
+  margin-left: auto;
+  font-size: 0.5rem;
+}
+
+.mock-body {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.mock-body-warm {
+  background: #110e07;
+}
+
+/* Screenshot fills the mock browser body edge-to-edge under the chrome */
+.mock-body.has-shot {
+  padding: 0;
+  gap: 0;
+}
+
+.mock-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.mock-hero-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 5vw, 3.5rem);
+  color: rgba(239,234,217,0.08);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  user-select: none;
+}
+
+.mock-hero-text.warm {
+  color: rgba(180,130,50,0.1);
+}
+
+.mock-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.mock-card {
+  background: #0d0d0d;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mock-card-img {
+  aspect-ratio: 3/4;
+  background: #1a1a1a;
+}
+
+.mock-card-img.dark {
+  background: linear-gradient(160deg, #1a1a1a 60%, #222 100%);
+}
+
+.mock-card-label {
+  height: 0.4rem;
+  margin: 0.4rem 0.4rem 0.5rem;
+  background: var(--border);
+  border-radius: 1px;
+}
+
+.mock-editorial {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.mock-editorial-img {
+  background: linear-gradient(135deg, #3d2b10 0%, #8B6914 100%);
+  border-radius: 2px;
+}
+
+.mock-editorial-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.mock-text-line {
+  height: 0.35rem;
+  background: rgba(180,130,50,0.25);
+  border-radius: 1px;
+}
+.mock-text-line.big {
+  height: 0.7rem;
+  background: rgba(180,130,50,0.4);
+}
+.mock-text-line.short {
+  width: 60%;
+}
+
+/* ---- AVAILABLE SLOT ---- */
+.project-slot {
+  position: relative;
+  margin: 0 var(--gutter);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border: 1px dashed var(--orange);
+  border-radius: 4px;
+  padding: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+  cursor: default;
+  transition: background var(--dur) var(--ease);
+}
+
+.project-slot:hover {
+  background: rgba(242, 84, 27, 0.04);
+}
+
+.slot-watermark {
+  position: absolute;
+  right: -0.05em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(5rem, 18vw, 18rem);
+  color: rgba(242,84,27,0.04);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.slot-tag {
+  display: inline-block;
+  color: var(--orange);
+  margin-bottom: 1.5rem;
+}
+
+.slot-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.5vw, 6rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.slot-heading em {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.slot-desc {
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  color: var(--muted);
+  max-width: 44ch;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.slot-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  border-bottom: 1px solid var(--orange);
+  padding-bottom: 0.2em;
+  transition: gap var(--dur) var(--ease);
+}
+.slot-cta:hover { gap: 0.9rem; }
+
+/* ---- 12. CONTACT ---- */
+.contact {
+  background: var(--orange);
+  color: var(--bg);
+  padding: clamp(6rem, 12vw, 10rem) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-inner {
+  padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem);
+}
+
+.contact-label {
+  color: rgba(7,7,7,0.5);
+  margin-bottom: 3rem;
+  display: block;
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+
+.contact-line {
+  display: block;
+  overflow: hidden;
+}
+
+.contact-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+.cl-top {
+  font-size: clamp(3rem, 7.5vw, 9rem);
+  color: rgba(7,7,7,0.6);
+}
+
+.cl-bottom {
+  font-size: clamp(3.5rem, 9vw, 11rem);
+  color: var(--bg);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 1.1em 2.4em;
+  border-radius: 2px;
+  transition: transform 0.2s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: scale(1.025);
+}
+
+.btn-primary {
+  background: var(--bg);
+  color: var(--cream);
+  border: 2px solid var(--bg);
+}
+.btn-primary:hover {
+  background: #1a1a1a;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--bg);
+  border: 2px solid var(--bg);
+}
+.btn-secondary:hover {
+  background: rgba(7,7,7,0.08);
+}
+
+.contact-note {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(7,7,7,0.55);
+  line-height: 1.7;
+}
+
+.contact-note strong {
+  color: var(--bg);
+  font-weight: 400;
+}
+
+/* ---- 13. FOOTER ---- */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid rgba(7,7,7,0.15);
+}
+
+.site-footer .label {
+  color: rgba(7,7,7,0.45);
+}
+
+/* ---- 14. REDUCED MOTION ---- */
+/*
+  When the user prefers reduced motion, all GSAP animations are
+  either skipped or set instantly (handled in main.js).
+  Here we kill the CSS animations that we can't intercept in JS.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  .scroll-arrow {
+    animation: none;
+  }
+  /* Ensure invisible elements are shown (JS normally reveals them) */
+  .hero-top-meta,
+  .hero-photo,
+  .hero-descriptor {
+    opacity: 1 !important;
+  }
+}
+
+/* ---- 15. MOBILE BREAKPOINTS ---- */
+
+/* Tablet: 768–1023px */
+@media (max-width: 1023px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-heading {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  .project-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .project-reverse .project-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .project-reverse .project-info,
+  .project-reverse .project-visual {
+    order: unset;
+  }
+
+  .project-visual {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* Mobile: <768px */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  /* Nav: simplified */
+  .nav-links li:not(:last-child) {
+    display: none;
+  }
+
+  /* Hero: photo repositioned above / overlapping the name from top */
+  .hero-name-row {
+    /* Bigger relative to viewport on mobile — fills edge to edge */
+    font-size: clamp(4rem, 20vw, 8rem);
+  }
+
+  .hero-row-top {
+    padding-left: var(--gutter);
+  }
+
+  .hero-row-bottom {
+    padding-right: var(--gutter);
+  }
+
+  .hero-photo {
+    /* On mobile: center the cutout, positioned higher, smaller */
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: auto;
+    top: clamp(60px, 12vh, 100px);
+    width: clamp(160px, 52vw, 260px);
+    height: auto; /* override the desktop fixed height for the mobile cutout */
+  }
+
+  /* Mobile keeps the full cutout (head visible) rather than the desktop bottom-crop */
+  .hero-photo-img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .hero-descriptor {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Push name down so photo doesn't collide with it aggressively */
+  .hero-name {
+    padding-top: clamp(240px, 50vw, 320px);
+  }
+
+  /* Skills stage: scale down the words to fit */
+  .skill-word-inner {
+    font-size: clamp(3.5rem, 17vw, 7rem);
+  }
+
+  /* About facts: stack vertically on very small screens */
+  .about-facts {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Work intro heading */
+  .work-heading {
+    font-size: clamp(2.5rem, 10vw, 5rem);
+  }
+
+  /* Project name on mobile */
+  .project-name {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+  }
+
+  /* Slot heading */
+  .slot-heading {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  /* Contact: stack buttons */
+  .contact-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cl-top {
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
+  }
+
+  .cl-bottom {
+    font-size: clamp(2.75rem, 12vw, 7rem);
+  }
+
+  /* Footer: stack on tiny screens */
+  .site-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 375px) {
+  .hero-name-row {
+    font-size: 19vw;
+  }
+  .skill-word-inner {
+    font-size: 15vw;
+  }
+}
