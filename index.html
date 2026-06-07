@@ -58,50 +58,64 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="hero" aria-label="Introduction — Shaun Tamale">
 
-      <div class="hero-top-meta" aria-hidden="true">
-        <span class="label">Freelance · Available now</span>
-        <span class="label hero-location">US · UK · CA</span>
-      </div>
+      <!-- The whole hero is now a contained editorial poster card -->
+      <div class="hero-poster">
 
-      <!-- The name is the hero. Each word is split into chars by JS for the load animation. -->
-      <div class="hero-name" aria-label="Shaun Tamale — web developer and interface designer">
-        <!-- data-split triggers JS character splitting for the staggered rise animation -->
-        <div class="hero-name-row hero-row-top" data-split>SHAUN</div>
-        <div class="hero-name-row hero-row-bottom" data-split>TAMALE</div>
-      </div>
+        <!-- Decorative corner registration ticks (poster framing) -->
+        <span class="poster-tick tick-tl" aria-hidden="true"></span>
+        <span class="poster-tick tick-tr" aria-hidden="true"></span>
+        <span class="poster-tick tick-bl" aria-hidden="true"></span>
+        <span class="poster-tick tick-br" aria-hidden="true"></span>
 
-      <!--
-        ============================================================
-        PHOTO — DROP YOUR CUTOUT PNG HERE
-        Replace "me.png" with your actual file path.
-        Your image should be a PNG with transparent background —
-        sticker/cutout style, head + upper torso.
-        Ideal size: 700–900px wide, transparent background.
-        The design positions this between/over the name lines so
-        it reads as part of the typography, not a boxed headshot.
-        ============================================================
-      -->
-      <div class="hero-photo" aria-hidden="true">
-        <img
-          src="me.png"
-          alt=""
-          class="hero-photo-img"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
+        <!-- Top row: intro kicker (left) + availability (right) -->
+        <div class="hero-top-meta">
+          <p class="hero-kicker">Hi, I'm a web developer</p>
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="label">Available now · US · UK · CA</span>
+          </div>
+        </div>
 
-      <!-- Tagline and CTA — visible below the name block -->
-      <div class="hero-descriptor">
-        <p class="hero-tagline">
-          Web developer &amp; interface designer.<br />
-          Building things that feel as good as they look.
-        </p>
-        <a href="#work" class="hero-scroll-cue" aria-label="Scroll to work">
-          <span>Scroll</span>
-          <span class="scroll-arrow" aria-hidden="true">↓</span>
-        </a>
-      </div>
+        <!--
+          ============================================================
+          PHOTO — cutout PNG, now a BACKDROP layer behind the name.
+          It sits at z-index 1; both name rows sit at z-index 3, so
+          the type always reads on top of the figure (no more legs
+          covering TAMALE). A scrim darkens the lower-centre so the
+          cream name stays legible over the figure.
+          ============================================================
+        -->
+        <div class="hero-photo" aria-hidden="true">
+          <img
+            src="me.png"
+            alt=""
+            class="hero-photo-img"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- The name is the hero. Each word is split into chars by JS for the load animation. -->
+        <div class="hero-name" aria-label="Shaun Tamale — web developer and interface designer">
+          <!-- data-split triggers JS character splitting for the staggered rise animation -->
+          <div class="hero-name-row hero-row-top" data-split>SHAUN</div>
+          <div class="hero-name-row hero-row-bottom" data-split>TAMALE</div>
+        </div>
+
+        <!-- Bottom row: what I do (left) + scroll cue (right) -->
+        <div class="hero-descriptor">
+          <p class="hero-tagline">
+            Front-end developer &amp; interface designer. I build fast,
+            accessible sites that feel as good as they look.
+          </p>
+          <a href="#work" class="hero-scroll-cue" aria-label="Scroll to work">
+            <span>Scroll</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+      </div><!-- /.hero-poster -->
 
       <!-- Running ticker — infinite loop, no JS needed -->
       <div class="ticker-wrap" aria-hidden="true">
@@ -223,13 +237,13 @@
           <div class="skill-word-inner">JAVA<br/>SCRIPT</div>
         </div>
         <div class="skill-word" data-skill="2">
-          <div class="skill-word-inner">INTER<br/>FACE</div>
+          <div class="skill-word-inner single">INTERFACE</div>
         </div>
         <div class="skill-word" data-skill="3">
-          <div class="skill-word-inner">ACCESS<br/>IBILITY</div>
+          <div class="skill-word-inner single">ACCESSIBILITY</div>
         </div>
         <div class="skill-word" data-skill="4">
-          <div class="skill-word-inner">PERFOR<br/>MANCE</div>
+          <div class="skill-word-inner single">PERFORMANCE</div>
         </div>
 
         <!-- Descriptor line that appears below each word -->
@@ -251,11 +265,76 @@
 
     </section>
 
+    <!-- ===================== STACK / TOOLKIT ===================== -->
+    <section class="stack" id="stack" aria-label="Tech stack and toolkit">
+
+      <div class="section-header">
+        <span class="label section-num">03</span>
+        <div class="section-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="stack-intro">
+        <h2 class="stack-heading">The<br /><em>toolkit.</em></h2>
+        <p class="stack-sub">
+          No frameworks I can't explain, no build I can't debug.
+          Hand-written, current, and chosen on purpose.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+
+        <div class="stack-group">
+          <span class="stack-group-label label">Build</span>
+          <ul class="stack-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript <span class="stack-note">(ES6+)</span></li>
+            <li>Responsive layout</li>
+            <li>Semantic markup</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <span class="stack-group-label label">Motion &amp; Craft</span>
+          <ul class="stack-list">
+            <li>GSAP <span class="stack-note">+ ScrollTrigger</span></li>
+            <li>Lenis smooth scroll</li>
+            <li>Interface design</li>
+            <li>Type &amp; layout systems</li>
+            <li>Micro-interactions</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <span class="stack-group-label label">Standards</span>
+          <ul class="stack-list">
+            <li>Accessibility <span class="stack-note">(WCAG AA)</span></li>
+            <li>Core Web Vitals</li>
+            <li>Performance budgets</li>
+            <li>Cross-browser QA</li>
+            <li>SEO basics</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <span class="stack-group-label label">Tooling</span>
+          <ul class="stack-list">
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+            <li>GitHub Pages</li>
+            <li>Figma <span class="stack-note">(handoff)</span></li>
+            <li>WhatsApp / form APIs</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ===================== WORK ===================== -->
     <section class="work" id="work" aria-label="Selected work">
 
       <div class="section-header">
-        <span class="label section-num">03</span>
+        <span class="label section-num">04</span>
         <div class="section-rule" aria-hidden="true"></div>
       </div>
 
@@ -270,6 +349,7 @@
         <div class="project-inner">
 
           <div class="project-info">
+            <span class="project-index" aria-hidden="true">01</span>
             <div class="project-meta">
               <span class="label">E-Commerce</span>
               <span class="label">2024</span>
@@ -323,6 +403,7 @@
         <div class="project-inner">
 
           <div class="project-info">
+            <span class="project-index" aria-hidden="true">02</span>
             <div class="project-meta">
               <span class="label">Editorial · E-Commerce</span>
               <span class="label">2024 · Live client</span>
@@ -391,12 +472,67 @@
 
       <div class="contact-inner">
 
-        <div class="contact-label label">04 — LET'S GO</div>
+        <div class="contact-label label">05 — LET'S GO</div>
 
         <h2 class="contact-heading">
           <span class="contact-line cl-top" data-from="left">Got a project?</span>
           <span class="contact-line cl-bottom" data-from="right">Let's build it.</span>
         </h2>
+
+        <!--
+          ============================================================
+          CONTACT FORM
+          GitHub Pages can't process forms server-side, so this posts
+          to Formspree (free). To make it work:
+          1. Create a form at https://formspree.io
+          2. Replace YOUR_FORM_ID below with your form's ID.
+          Until then, the Fiverr + email buttons below still work.
+          ============================================================
+        -->
+        <form
+          class="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          aria-label="Project enquiry form"
+        >
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="cf-niche">Niche / industry</label>
+              <input id="cf-niche" name="niche" type="text" placeholder="e.g. streetwear, SaaS, café" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com" />
+            </div>
+            <div class="field">
+              <label for="cf-budget">Budget</label>
+              <select id="cf-budget" name="budget" required>
+                <option value="" disabled selected>Select a range</option>
+                <option>Under $500</option>
+                <option>$500 – $1,000</option>
+                <option>$1,000 – $2,500</option>
+                <option>$2,500+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cf-message">Project description</label>
+            <textarea id="cf-message" name="message" rows="4" placeholder="What are you building? Drop any links or references."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary contact-submit">Send the brief →</button>
+        </form>
+
+        <p class="contact-or"><span>or reach me directly</span></p>
 
         <div class="contact-actions">
           <!--
@@ -421,7 +557,7 @@
             ============================================================
           -->
           <a
-            href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com"
+            href="mailto:armemedy@gmail.com"
             class="btn btn-secondary"
             aria-label="Email Shaun Tamale"
           >

@@ -212,62 +212,128 @@ em {
   color: var(--bg) !important;
 }
 
-/* ---- 7. HERO ---- */
+/* ---- 7. HERO (EDITORIAL POSTER) ---- */
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 0 0;
+  /* Top padding clears the fixed nav; sides inset the poster from page edges */
+  padding: calc(72px + 1rem) var(--gutter) 0;
   overflow: hidden;
 }
 
-.hero-top-meta {
+/* The poster card — the hero now lives inside a framed, contained surface */
+.hero-poster {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(239, 234, 217, 0.1);
+  border-radius: clamp(16px, 2vw, 26px);
+  overflow: hidden;
+  isolation: isolate;
+  /* Atmospheric depth: a faint orange bloom + a soft top-to-bottom lift */
+  background:
+    radial-gradient(135% 105% at 74% 6%, rgba(242, 84, 27, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #131313 0%, #0a0a0a 55%, #070707 100%);
+}
+
+/* Corner registration ticks — small poster/print detail */
+.poster-tick {
   position: absolute;
-  top: calc(80px + 1.5rem);
-  left: var(--gutter);
-  right: var(--gutter);
+  width: 14px;
+  height: 14px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.4;
+}
+.poster-tick::before,
+.poster-tick::after {
+  content: "";
+  position: absolute;
+  background: var(--orange);
+}
+.poster-tick::before { width: 100%; height: 1px; top: 0; }
+.poster-tick::after  { width: 1px; height: 100%; left: 0; }
+.tick-tl { top: clamp(0.9rem, 1.6vw, 1.4rem); left: clamp(0.9rem, 1.6vw, 1.4rem); }
+.tick-tr { top: clamp(0.9rem, 1.6vw, 1.4rem); right: clamp(0.9rem, 1.6vw, 1.4rem); transform: scaleX(-1); }
+.tick-bl { bottom: clamp(0.9rem, 1.6vw, 1.4rem); left: clamp(0.9rem, 1.6vw, 1.4rem); transform: scaleY(-1); }
+.tick-br { bottom: clamp(0.9rem, 1.6vw, 1.4rem); right: clamp(0.9rem, 1.6vw, 1.4rem); transform: scale(-1, -1); }
+
+/* Top row — kicker + availability */
+.hero-top-meta {
+  position: relative;
+  z-index: 4;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  z-index: 5;
+  align-items: flex-start;
+  gap: 1rem;
   opacity: 0; /* JS animates in */
 }
 
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--cream);
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(242, 84, 27, 0.55);
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(242, 84, 27, 0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(242, 84, 27, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 84, 27, 0); }
+}
+
+/* Name block — vertically centred, sits IN FRONT of the photo */
 .hero-name {
   position: relative;
-  z-index: 2;
-  padding-top: 15vh;
+  z-index: 3;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.02em;
   user-select: none;
+  pointer-events: none;
+  padding: clamp(1rem, 3vh, 3rem) 0;
 }
 
 .hero-name-row {
   display: block;
   font-family: var(--font-display);
   font-weight: 800;
-  /* Fluid: 60px → 180px, fills viewport width */
-  font-size: clamp(3.75rem, 13.5vw, 13rem);
-  line-height: 0.875;
+  font-size: clamp(3.25rem, 13.5vw, 12rem);
+  line-height: 0.86;
   color: var(--cream);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   overflow: hidden;
+  position: relative;
+  z-index: 3; /* both rows sit above the photo now */
 }
 
-/* Stagger: top row left-aligned, bottom row right */
-.hero-row-top {
-  padding-left: var(--gutter);
-  text-align: left;
-  position: relative;
-  z-index: 5; /* sits above the photo */
-}
-
-.hero-row-bottom {
-  padding-right: var(--gutter);
-  text-align: right;
-  position: relative;
-  z-index: 1; /* sits below the photo — sticker-in-type effect */
-}
+.hero-row-top    { text-align: left; }
+.hero-row-bottom { text-align: right; }
 
 /* char-mask: clips the rising character animation */
 .char-mask {
@@ -281,15 +347,16 @@ em {
   will-change: transform;
 }
 
-/* ---- HERO PHOTO ---- */
+/* ---- HERO PHOTO (backdrop layer) ---- */
 .hero-photo {
   position: absolute;
-  /* Right side, overlapping the name — sized as a co-star to the name type */
-  right: clamp(2rem, 7vw, 7rem);
-  bottom: 2.5rem; /* feet sit on the ticker bar (ticker height is 2.5rem) */
-  width: clamp(320px, 48vw, 680px);
-  height: 78vh; /* fixed height so the cropped figure fills the frame */
-  z-index: 3;
+  z-index: 1; /* BEHIND the name */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto; /* centre horizontally WITHOUT a transform (GSAP owns transform) */
+  width: clamp(260px, 40vw, 520px);
+  height: 92%;
   opacity: 0; /* JS animates in */
   transform-origin: bottom center;
   will-change: transform;
@@ -299,31 +366,40 @@ em {
 .hero-photo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  /* Anchor the figure to the bottom so the empty top of the PNG is cropped away */
+  object-fit: contain;
   object-position: bottom center;
-  /* Drop shadow to lift the cutout off the dark bg */
-  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+}
+
+/* Scrim — darkens the lower-centre so the cream name reads over the figure */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 50% 72%, rgba(7, 7, 7, 0.62) 0%, transparent 68%),
+    linear-gradient(180deg, transparent 40%, rgba(7, 7, 7, 0.35) 100%);
 }
 
 /* ---- HERO DESCRIPTOR ---- */
 .hero-descriptor {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 3rem var(--gutter) 5rem;
-  position: relative;
-  z-index: 5;
+  gap: 1.5rem;
   opacity: 0; /* JS animates in */
 }
 
 .hero-tagline {
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: clamp(0.875rem, 1.3vw, 1.1rem);
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 36ch;
+  font-size: clamp(0.875rem, 1.25vw, 1.05rem);
+  line-height: 1.6;
+  color: rgba(239, 234, 217, 0.62);
+  max-width: 38ch;
 }
 
 .hero-scroll-cue {
@@ -353,17 +429,17 @@ em {
 
 /* ---- HERO TICKER ---- */
 .ticker-wrap {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: relative;
+  /* Full-bleed strip beneath the poster, flush to the page edges */
+  margin: 0 calc(-1 * var(--gutter));
   overflow: hidden;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--bg);
-  z-index: 10;
-  height: 2.5rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .ticker-track {
@@ -551,6 +627,14 @@ em {
   user-select: none;
 }
 
+/* Single long words (INTERFACE, ACCESSIBILITY, PERFORMANCE) stay on ONE line,
+   auto-scaled to fit the viewport — no more forced PERFOR/MANCE splits */
+.skill-word-inner.single {
+  white-space: nowrap;
+  font-size: clamp(1.85rem, 9.5vw, 8.5rem);
+  letter-spacing: -0.03em;
+}
+
 /* Alternate color for odd skills */
 .skill-word[data-skill="1"] .skill-word-inner,
 .skill-word[data-skill="3"] .skill-word-inner {
@@ -599,6 +683,85 @@ em {
 .skill-counter-current {
   color: var(--orange);
   font-size: 0.8rem;
+}
+
+/* ---- 10b. STACK / TOOLKIT ---- */
+.stack {
+  padding: clamp(6rem, 12vw, 10rem) 0;
+}
+
+.stack-intro {
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.stack-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.stack-heading em {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.stack-sub {
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.stack-grid {
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border); /* gap lines */
+  border: 1px solid var(--border);
+}
+
+.stack-group {
+  background: var(--bg);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  transition: background var(--dur) var(--ease);
+}
+.stack-group:hover {
+  background: #0d0d0d;
+}
+
+.stack-group-label {
+  display: block;
+  color: var(--orange);
+  margin-bottom: 1.5rem;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.stack-list li {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  color: var(--cream);
+  line-height: 1.3;
+}
+
+.stack-note {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 300;
 }
 
 /* ---- 11. WORK ---- */
@@ -654,6 +817,20 @@ em {
   margin-bottom: 1.25rem;
 }
 
+/* Big outlined poster index number */
+.project-info { position: relative; }
+.project-index {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(242, 84, 27, 0.55);
+  margin-bottom: 1rem;
+}
+
 .project-name {
   font-family: var(--font-display);
   font-weight: 800;
@@ -694,28 +871,30 @@ em {
 }
 .project-link:hover { gap: 0.9rem; }
 
-/* ---- PROJECT MOCK (screenshot placeholder) ---- */
+/* ---- PROJECT MOCK (screenshot frame) ---- */
 .project-visual {
-  overflow: hidden;
-  border-radius: 4px;
+  overflow: visible;
   position: relative;
-  /* The internal image parallaxes slightly on scroll */
   will-change: transform;
 }
 
 .project-mock {
-  aspect-ratio: 16/10;
   background: var(--dim);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.project:hover .project-mock {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
 }
 
 .project-img {
   width: 100%;
-  /* Taller than container so it can parallax vertically */
   height: 115%;
   object-fit: cover;
   object-position: top;
@@ -764,10 +943,13 @@ em {
   background: #110e07;
 }
 
-/* Screenshot fills the mock browser body edge-to-edge under the chrome */
+/* Screenshot fills the frame at its true 16:10 ratio — shows the WHOLE hero,
+   no more cropping to an empty sliver */
 .mock-body.has-shot {
   padding: 0;
   gap: 0;
+  aspect-ratio: 16 / 10;
+  flex: none;
 }
 
 .mock-shot {
@@ -984,6 +1166,102 @@ em {
   margin-bottom: 2.5rem;
 }
 
+/* ---- CONTACT FORM ---- */
+.contact-form {
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.form-row .field { margin-bottom: 0; }
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(7, 7, 7, 0.65);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--bg);
+  background: rgba(7, 7, 7, 0.06);
+  border: 1.5px solid rgba(7, 7, 7, 0.28);
+  border-radius: 3px;
+  padding: 0.85em 1em;
+  width: 100%;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(7, 7, 7, 0.4);
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  /* custom dark chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23070707' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1em center;
+  padding-right: 2.5em;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--bg);
+  background: rgba(7, 7, 7, 0.1);
+}
+
+.contact-submit {
+  margin-top: 0.5rem;
+}
+
+.contact-or {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(7, 7, 7, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-or::before,
+.contact-or::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: rgba(7, 7, 7, 0.18);
+}
+.contact-or span { flex-shrink: 0; }
+
 /* ---- BUTTONS ---- */
 .btn {
   display: inline-flex;
@@ -1101,6 +1379,11 @@ em {
     margin: 0 auto;
     width: 100%;
   }
+
+  /* Stack: 4 → 2 columns on tablet */
+  .stack-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* Mobile: <768px */
@@ -1114,51 +1397,37 @@ em {
     display: none;
   }
 
-  /* Hero: photo repositioned above / overlapping the name from top */
+  /* Hero poster: tighter padding on mobile */
+  .hero {
+    padding: calc(64px + 0.75rem) var(--gutter) 0;
+  }
+
+  .hero-poster {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+
   .hero-name-row {
-    /* Bigger relative to viewport on mobile — fills edge to edge */
-    font-size: clamp(4rem, 20vw, 8rem);
-  }
-
-  .hero-row-top {
-    padding-left: var(--gutter);
-  }
-
-  .hero-row-bottom {
-    padding-right: var(--gutter);
+    /* Bigger relative to viewport on mobile — fills the poster edge to edge */
+    font-size: clamp(3.5rem, 19vw, 8rem);
   }
 
   .hero-photo {
-    /* On mobile: center the cutout, positioned higher, smaller */
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: auto;
-    top: clamp(60px, 12vh, 100px);
-    width: clamp(160px, 52vw, 260px);
-    height: auto; /* override the desktop fixed height for the mobile cutout */
-  }
-
-  /* Mobile keeps the full cutout (head visible) rather than the desktop bottom-crop */
-  .hero-photo-img {
-    height: auto;
-    object-fit: contain;
-    object-position: center;
+    /* Backdrop figure, anchored to the bottom of the poster behind the name */
+    width: clamp(190px, 62vw, 320px);
+    height: 80%;
   }
 
   .hero-descriptor {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
-    padding-bottom: 4rem;
+    gap: 1.25rem;
   }
 
-  /* Push name down so photo doesn't collide with it aggressively */
-  .hero-name {
-    padding-top: clamp(240px, 50vw, 320px);
+  /* Keep the kicker / status row from crowding on narrow screens */
+  .hero-top-meta {
+    flex-direction: column;
+    gap: 0.6rem;
   }
-
-  /* Skills stage: scale down the words to fit */
   .skill-word-inner {
     font-size: clamp(3.5rem, 17vw, 7rem);
   }
@@ -1187,6 +1456,21 @@ em {
   /* Contact: stack buttons */
   .contact-actions {
     flex-direction: column;
+  }
+
+  /* Stack grid: 2 columns on mobile */
+  .stack-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack-group {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Contact form: single column on mobile */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .btn {

@@ -186,17 +186,17 @@ function initAnimations() {
   });
 
   // SHAUN: drifts left and compresses
-  heroParallaxTl.to('.hero-row-top', { x: '-6vw', ease: 'none' }, 0);
+  heroParallaxTl.to('.hero-row-top', { x: '-3vw', ease: 'none' }, 0);
 
   // TAMALE: drifts right
-  heroParallaxTl.to('.hero-row-bottom', { x: '6vw', ease: 'none' }, 0);
+  heroParallaxTl.to('.hero-row-bottom', { x: '3vw', ease: 'none' }, 0);
 
   // Photo: rises faster than everything else (strongest parallax depth)
   heroParallaxTl.to(
     '.hero-photo',
     {
-      y: '-18vh',
-      scale: 1.06,
+      y: '-9%',
+      scale: 1.04,
       ease: 'none',
     },
     0
@@ -335,8 +335,8 @@ function initAnimations() {
     scrollTrigger: {
       trigger: '.skills',
       start: 'top top',
-      // Pin lasts 5 × viewport height (one per skill)
-      end: `+=${numSkills * 100}%`,
+      // Pin distance per skill — tightened from 100% so it doesn't drag on forever
+      end: `+=${numSkills * 60}%`,
       pin: true,
       scrub: 0.6,
       anticipatePin: 1,
@@ -403,6 +403,38 @@ function initAnimations() {
         duration: 0.2,
       }, holdEnd);
     }
+  });
+
+  // ==================================================
+  // 4b. STACK / TOOLKIT REVEALS
+  // ==================================================
+  gsap.fromTo(
+    '.stack .section-rule',
+    { scaleX: 0 },
+    {
+      scaleX: 1,
+      duration: 1.4,
+      ease: 'power3.inOut',
+      scrollTrigger: { trigger: '.stack', start: 'top 80%', toggleActions: 'play none none none' },
+    }
+  );
+
+  gsap.from('.stack-heading, .stack-sub', {
+    y: 40,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.stack-intro', start: 'top 82%', toggleActions: 'play none none none' },
+  });
+
+  gsap.from('.stack-group', {
+    y: 50,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.stack-grid', start: 'top 85%', toggleActions: 'play none none none' },
   });
 
   // ==================================================
