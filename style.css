@@ -328,6 +328,7 @@ em {
   color: var(--cream);
   letter-spacing: -0.03em;
   overflow: hidden;
+  white-space: nowrap;
   position: relative;
   z-index: 3; /* both rows sit above the photo now */
 }
@@ -1408,7 +1409,7 @@ em {
 
   .hero-name-row {
     /* Bigger relative to viewport on mobile — fills the poster edge to edge */
-    font-size: clamp(3.5rem, 19vw, 8rem);
+    font-size: clamp(2.75rem, 15.5vw, 6rem);
   }
 
   .hero-photo {
@@ -1498,7 +1499,7 @@ em {
 /* Very small screens */
 @media (max-width: 375px) {
   .hero-name-row {
-    font-size: 19vw;
+    font-size: 14.5vw;
   }
   .skill-word-inner {
     font-size: 15vw;
